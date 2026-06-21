@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Auberge du Chêne Vert — Joyeuse, Ardèche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2C3E2D;
+    --cream: #F5EFE3;
+    --gold: #B8915A;
+    --offwhite: #FBFAF7;
+    --ink: #2A2A2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .brand {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(245, 239, 227, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(44, 62, 45, 0.1);
+  }
+
+  .brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.02em;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    transition: color 0.2s;
+  }
+
+  nav a:hover, nav a:focus-visible { color: var(--gold); }
+
+  .nav-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  #accueil {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 5% 3rem;
+    background: linear-gradient(180deg, rgba(44,62,45,0.06), rgba(44,62,45,0) 60%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  #accueil h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: var(--green);
+    font-weight: 600;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+  }
+
+  #accueil p.tagline {
+    font-size: 1.15rem;
+    max-width: 38ch;
+    color: #4a4a4a;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-infos {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-infos span { display: block; color: var(--green); font-weight: 600; }
+
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--offwhite);
+    padding: 0.9rem 2.4rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.25s, transform 0.25s;
+    border: 1px solid var(--green);
+  }
+
+  .btn:hover, .btn:focus-visible {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+  }
+
+  .btn-outline:hover, .btn-outline:focus-visible {
+    background: var(--green);
+    color: var(--offwhite);
+  }
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section {
+    padding: 6rem 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  section h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ---------- RESTAURANT ---------- */
+  #restaurant {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  #restaurant p { color: #4a4a4a; margin-bottom: 1.2rem; max-width: 50ch; }
+
+  .photo-block {
+    aspect-ratio: 4/5;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 18px),
+      linear-gradient(155deg, var(--green), #4a5e44 70%, var(--gold));
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .photo-block::after {
+    content: "Photo salle / terrasse à venir";
+    color: rgba(255,255,255,0.65);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ---------- MENU ---------- */
+  #menu { background: var(--offwhite); border-radius: 4px; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(44,62,45,0.15);
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    padding-right: 2rem;
+    border-bottom: 1px solid rgba(44,62,45,0.12);
+  }
+
+  .menu-item:nth-child(odd) { padding-right: 2rem; }
+
+  .menu-item .name { font-weight: 500; }
+  .menu-item .name small { display: block; color: #777; font-size: 0.8rem; font-weight: 400; margin-top: 0.2rem; }
+  .menu-item .price { color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+  .menu-download {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  /* ---------- RESERVATION ---------- */
+  #reservation {
+    text-align: center;
+  }
+
+  #reservation .section-eyebrow, #reservation h2, #reservation > p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #reservation > p {
+    color: #4a4a4a;
+    max-width: 42ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .calendly-wrapper {
+    background: var(--offwhite);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(44,62,45,0.1);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .calendly-inline-widget { min-width: 280px; height: 650px; }
+
+  .calendly-note {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ---------- CONTACT ---------- */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contact-list { list-style: none; margin-top: 1.5rem; }
+  .contact-list li { margin-bottom: 1rem; color: #4a4a4a; }
+  .contact-list strong { display: block; color: var(--green); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+
+  .map-block {
+    background: linear-gradient(155deg, #ded4bf, var(--cream));
+    border: 1px solid rgba(44,62,45,0.15);
+    border-radius: 4px;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a8270;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 5%;
+    color: #8a8270;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(44,62,45,0.1);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    #restaurant, #contact { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    section { padding: 4.5rem 6%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#accueil" class="brand">Chêne Vert</a>
+  <nav>
+    <ul>
+      <li><a href="#restaurant">Le Restaurant</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reservation">Réservation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="accueil">
+  <span class="hero-eyebrow">Joyeuse · Ardèche</span>
+  <h1>L'Auberge du<br>Chêne Vert</h1>
+  <p class="tagline">Bistronomie de terroir, produits ardéchois et générosité, à deux pas du centre de Joyeuse.</p>
+  <div class="hero-infos">
+    <div><span>Mar – Sam</span>12h–14h · 19h–22h</div>
+    <div><span>Capacité</span>40 places en salle, 20 en terrasse</div>
+  </div>
+  <a href="#reservation" class="btn">Réserver une table</a>
+</section>
+
+<section id="restaurant">
+  <div class="restaurant-text">
+    <span class="section-eyebrow">Depuis 2019</span>
+    <h2>Une table ancrée dans son territoire</h2>
+    <p>Nichée dans une bâtisse en pierre du XIXe siècle, l'Auberge du Chêne Vert puise son inspiration dans les saveurs de l'Ardèche : châtaignes, fromages de chèvre, gibier et légumes des producteurs voisins.</p>
+    <p>En salle, la pierre apparente et les poutres anciennes créent une ambiance chaleureuse. Aux beaux jours, la terrasse ombragée sous le chêne vert centenaire offre un cadre rare pour déjeuner ou dîner.</p>
+  </div>
+  <div class="photo-block"></div>
+</section>
+
+<section id="menu">
+  <span class="section-eyebrow">La Carte</span>
+  <h2>Menu du moment</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <span class="name">Velouté de châtaignes<small>crème montée, lard fumé</small></span>
+      <span class="price">9 €</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Caillette ardéchoise<small>salade de saison</small></span>
+      <span class="price">11 €</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Pintade fermière rôtie<small>jus corsé, légumes du moment</small></span>
+      <span class="price">22 €</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Truite de l'Ardèche<small>beurre blanc, fenouil</small></span>
+      <span class="price">20 €</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Fromage de chèvre local<small>miel de châtaignier</small></span>
+      <span class="price">8 €</span>
+    </div>
+    <div class="menu-item">
+      <span class="name">Crème brûlée à la châtaigne<small>maison</small></span>
+      <span class="price">8 €</span>
+    </div>
+  </div>
+  <div class="menu-download">
+    <a href="menu.pdf" class="btn btn-outline">Télécharger la carte complète (PDF)</a>
+  </div>
+</section>
+
+<section id="reservation">
+  <span class="section-eyebrow">Réservation</span>
+  <h2>Réservez votre table</h2>
+  <p>Choisissez votre créneau directement ci-dessous. Votre demande est confirmée manuellement par l'équipe, vous recevrez une confirmation par email.</p>
+  <div class="calendly-wrapper">
+    <div class="calendly-inline-widget" data-url="https://calendly.com/k6910926/reservation-auberge-du-chene-vert" style="min-width:280px;height:650px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  </div>
+  <p class="calendly-note">Pour les groupes de plus de 8 personnes, merci de nous contacter directement par téléphone.</p>
+</section>
+
+<section id="contact">
+  <div>
+    <span class="section-eyebrow">Nous trouver</span>
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li><strong>Adresse</strong>12 rue du Chêne Vert, 07260 Joyeuse, Ardèche</li>
+      <li><strong>Téléphone</strong>04 75 XX XX XX</li>
+      <li><strong>Email</strong>contact@chenevert-joyeuse.fr</li>
+      <li><strong>Réseaux</strong>Facebook · Instagram</li>
+    </ul>
+  </div>
+  <div class="map-block">Carte à intégrer (Google Maps)</div>
+</section>
+
+<footer>
+  © 2026 L'Auberge du Chêne Vert — Joyeuse, Ardèche
+</footer>
+
+</body>
+</html>
